@@ -21,12 +21,26 @@ export default function QuizList() {
     getActiveQuizSets().then(data => { setSets(data); setLoading(false); });
   }, [nickname, navigate]);
 
+  const shuffle = <T,>(arr: T[]): T[] => {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+
   const handleSelect = async (set: QuizSet) => {
     setStartingId(set.id);
     try {
-      const questions = await getQuestions(set.id);
+      const raw = await getQuestions(set.id);
+      // 참여자마다 문제 순서 랜덤화, 보기(options)도 섞기
+      const shuffled = shuffle(raw).map(q => ({
+        ...q,
+        options: q.options.length > 0 ? shuffle(q.options) : q.options,
+      }));
       setCurrentSet(set);
-      setQuestions(questions);
+      setQuestions(shuffled);
       navigate(`/quiz/${set.id}/play`);
     } catch {
       setStartingId(null);
