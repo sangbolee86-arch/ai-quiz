@@ -108,6 +108,12 @@ export default function AdminDashboard() {
                         {set.status === 'active' ? '비공개로' : '공개하기'}
                       </button>
                       <button
+                        onClick={() => navigate(`/admin/edit/${set.id}`)}
+                        className="text-sm px-4 py-1.5 rounded-lg border border-indigo-200 text-indigo-600 hover:bg-indigo-50 font-medium"
+                      >
+                        ✏️ 수정
+                      </button>
+                      <button
                         onClick={() => navigate(`/leaderboard/${set.id}`)}
                         className="text-sm px-4 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:bg-gray-50"
                       >

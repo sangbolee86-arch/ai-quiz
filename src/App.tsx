@@ -3,6 +3,7 @@ import Home from './pages/Home';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
 import CreateQuiz from './pages/CreateQuiz';
+import EditQuiz from './pages/EditQuiz';
 import NicknameEntry from './pages/NicknameEntry';
 import QuizPlay from './pages/QuizPlay';
 import Results from './pages/Results';
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin" element={<AdminRoute><AdminDashboard /></AdminRoute>} />
         <Route path="/admin/create" element={<AdminRoute><CreateQuiz /></AdminRoute>} />
+        <Route path="/admin/edit/:setId" element={<AdminRoute><EditQuiz /></AdminRoute>} />
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

@@ -63,6 +63,25 @@ export async function toggleQuizStatus(setId: string, status: 'active' | 'draft'
   await setDoc(doc(db, 'quizSets', setId), { status }, { merge: true });
 }
 
+export async function updateQuizSet(
+  setId: string,
+  data: Partial<Pick<QuizSet, 'title' | 'description' | 'settings'>>
+) {
+  await setDoc(doc(db, 'quizSets', setId), data, { merge: true });
+}
+
+export async function updateQuestion(setId: string, questionId: string, data: Partial<Question>) {
+  await setDoc(doc(db, 'quizSets', setId, 'questions', questionId), data, { merge: true });
+}
+
+export async function deleteQuizSet(setId: string) {
+  // Delete all questions first
+  const qSnap = await getDocs(collection(db, 'quizSets', setId, 'questions'));
+  await Promise.all(qSnap.docs.map(d => setDoc(d.ref, { _deleted: true })));
+  // Mark set as closed
+  await setDoc(doc(db, 'quizSets', setId), { status: 'closed', _deleted: true }, { merge: true });
+}
+
 // ─── Questions ─────────────────────────────────────────────────────────────
 
 export async function getQuestions(setId: string): Promise<Question[]> {
