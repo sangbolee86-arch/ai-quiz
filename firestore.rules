@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // MVP: 누구나 읽기/쓰기 허용 (사내망 전용 운영)
+    // Phase 2에서 Firebase Auth 기반 규칙으로 교체 예정
+
+    match /quizSets/{setId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /quizSets/{setId}/questions/{questionId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /quizSets/{setId}/submissions/{submissionId} {
+      allow read: if true;
+      allow create: if true;
+      allow update, delete: if false;
+    }
+
+    match /leaderboards/{setId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
