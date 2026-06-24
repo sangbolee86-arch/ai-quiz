@@ -1,4 +1,5 @@
 import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist';
+import type { TextItem } from 'pdfjs-dist/types/src/display/api';
 
 // public/pdf.worker.min.js (v3.11.174) 로컬 서빙
 GlobalWorkerOptions.workerSrc = '/pdf.worker.min.js';
@@ -12,7 +13,8 @@ export async function extractTextFromPdf(file: File): Promise<string> {
     const page = await pdf.getPage(i);
     const content = await page.getTextContent();
     const pageText = content.items
-      .map((item: { str?: string }) => item.str ?? '')
+      .filter((item): item is TextItem => 'str' in item)
+      .map((item) => item.str ?? '')
       .join(' ');
     textParts.push(pageText);
   }
